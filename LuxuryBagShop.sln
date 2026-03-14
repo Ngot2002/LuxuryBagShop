@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 25.0.1706.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LuxuryBagShop", "LuxuryBagShop\LuxuryBagShop.csproj", "{0FC6D2DD-5E0F-4DED-B5E5-AA359925D8FB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0FC6D2DD-5E0F-4DED-B5E5-AA359925D8FB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0FC6D2DD-5E0F-4DED-B5E5-AA359925D8FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FC6D2DD-5E0F-4DED-B5E5-AA359925D8FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0FC6D2DD-5E0F-4DED-B5E5-AA359925D8FB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {67B89A94-875B-4E05-9987-D3495C78C2C8}
+	EndGlobalSection
+EndGlobal
