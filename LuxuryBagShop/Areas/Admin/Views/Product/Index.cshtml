@@ -1,0 +1,32 @@
+﻿@model IEnumerable<LuxuryBagShop.Models.Product>
+
+<h2>Product Management</h2>
+
+<a href="/Admin/Product/Create">Add Product</a>
+
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.Name</td>
+            <td>@item.Price</td>
+            <td>@item.Stock</td>
+
+            <td>
+                <a href="/Admin/Product/Edit/@item.Id">Edit</a> |
+                <a href="/Admin/Product/Delete/@item.Id">Delete</a>
+            </td>
+
+        </tr>
+    }
+
+</table>

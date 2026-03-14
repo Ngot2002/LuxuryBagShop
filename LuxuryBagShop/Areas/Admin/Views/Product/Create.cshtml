@@ -1,0 +1,42 @@
+﻿@model LuxuryBagShop.Models.Product
+
+<h2>Add Product</h2>
+
+<form asp-area="Admin" asp-controller="Product" asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+
+    <div>
+        <label>Price</label>
+        <input asp-for="Price" />
+    </div>
+
+    <div>
+        <label>Stock</label>
+        <input asp-for="Stock" />
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input asp-for="Description" />
+    </div>
+
+    <div>
+        <label>Image Url</label>
+        <input asp-for="ImageUrl" />
+    </div>
+
+    <br />
+
+    <button type="submit">Save</button>
+
+</form>
+
+<br />
+
+<a href="/Admin/Product">Back</a>
