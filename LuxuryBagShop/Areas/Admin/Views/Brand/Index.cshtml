@@ -1,0 +1,66 @@
+﻿@model IEnumerable<LuxuryBagShop.Models.Brand>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white d-flex justify-content-between">
+
+            <h4>Brand Management</h4>
+
+            <a href="/Admin/Brand/Create" class="btn btn-success btn-sm">
+                Add Brand
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th style="width:70%">Name</th>
+
+                        <th style="width:30%">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Name</td>
+
+                            <td>
+
+                                <a href="/Admin/Brand/Edit/@item.Id" class="btn btn-primary btn-sm">
+                                    Edit
+                                </a>
+
+                                <a href="/Admin/Brand/Delete/@item.Id" class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
