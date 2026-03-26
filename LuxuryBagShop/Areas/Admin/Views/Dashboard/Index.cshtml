@@ -1,127 +1,179 @@
-﻿<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+﻿@using LuxuryBagShop.Helpers
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<div class="container mt-4">
+<div class="container-fluid mt-4">
 
-    <h2>Admin Dashboard</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Dashboard</h2>
+            <p class="text-muted mb-0">Quản lý hệ thống bán hàng</p>
+        </div>
+
+        <form method="get" class="d-flex">
+            <select name="year" class="form-select me-2">
+                @foreach (var y in ViewBag.Years)
+                {
+                    <option value="@y" selected="@(ViewBag.SelectedYear == y)">
+                        @y
+                    </option>
+                }
+            </select>
+
+            <select name="month" class="form-select me-2">
+                <option value="">Tất cả tháng</option>
+                @for (int i = 1; i <= 12; i++)
+                {
+                    <option value="@i" selected="@(ViewBag.SelectedMonth == i)">
+                        Tháng @i
+                    </option>
+                }
+            </select>
+
+            <button class="btn btn-dark">Lọc</button>
+        </form>
+    </div>
+
+    <!-- STATS -->
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div>
+                    <p class="card-label">Tổng sản phẩm</p>
+                    <h3>@ViewBag.TotalProducts</h3>
+                </div>
+                <div class="card-icon bg-primary">📦</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div>
+                    <p class="card-label">Đơn hàng</p>
+                    <h3>@ViewBag.TotalOrders</h3>
+                </div>
+                <div class="card-icon bg-success">🧾</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div>
+                    <p class="card-label">Doanh thu</p>
+                    <h3>@FormatHelper.VND((decimal)ViewBag.Revenue)</h3>
+                </div>
+                <div class="card-icon bg-warning">💰</div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="dashboard-card">
+                <div>
+                    <p class="card-label">Hôm nay</p>
+                    <h3>@FormatHelper.VND((decimal)ViewBag.RevenueToday)</h3>
+                </div>
+                <div class="card-icon bg-danger">📈</div>
+            </div>
+        </div>
+
+    </div>
 
     <div class="row mt-4">
 
-        <div class="col-md-3">
-            <div class="card text-center shadow">
-                <div class="card-body">
-                    <h6>Total Products</h6>
-                    <h3>@ViewBag.TotalProducts</h3>
+        <!-- REVENUE -->
+        <div class="col-md-8">
+            <div class="card shadow-sm p-3">
+                <h6>Doanh thu theo tháng</h6>
+                <div style="height:280px">
+                    <canvas id="revenueChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card text-center shadow">
-                <div class="card-body">
-                    <h6>Total Orders</h6>
-                    <h3>@ViewBag.TotalOrders</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-center shadow">
-                <div class="card-body">
-                    <h6>Total Revenue</h6>
-                    <h3>$@ViewBag.Revenue</h3>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3">
-            <div class="card text-center shadow">
-                <div class="card-body">
-                    <h6>Revenue Today</h6>
-                    <h3>$@ViewBag.RevenueToday</h3>
+        <!-- ORDER STATUS -->
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <h6>Trạng thái đơn hàng</h6>
+                <div style="height:280px">
+                    <canvas id="statusChart"></canvas>
                 </div>
             </div>
         </div>
 
     </div>
 
-
-    <div class="card mt-4 shadow">
-        <div class="card-body">
-
-            <h5>Revenue by Month</h5>
-
-            <canvas id="revenueChart"></canvas>
-
+    <!-- ORDERS BY DAY -->
+    <div class="card shadow-sm mt-4 p-3">
+        <h6>Đơn hàng theo ngày</h6>
+        <div style="height:280px">
+            <canvas id="ordersByDay"></canvas>
         </div>
-    </div>
-
-
-    <div class="card mt-4 shadow">
-
-        <div class="card-header">
-            Top Selling Products
-        </div>
-
-        <div class="card-body">
-
-            <table class="table table-bordered">
-
-                <thead class="table-dark">
-                    <tr>
-                        <th>Product</th>
-                        <th>Sold Quantity</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    @foreach (var item in ViewBag.TopProducts)
-                    {
-                        <tr>
-                            <td>@item.ProductName</td>
-                            <td>@item.Quantity</td>
-                        </tr>
-                    }
-
-                </tbody>
-
-            </table>
-
-        </div>
-
     </div>
 
 </div>
 
-
 <script>
-
 var months = @Html.Raw(Json.Serialize(ViewBag.Months));
 var revenues = @Html.Raw(Json.Serialize(ViewBag.Revenues));
 
-const ctx = document.getElementById('revenueChart');
-
-new Chart(ctx, {
-
-type: 'bar',
-
-data: {
-
-labels: months,
-
-datasets: [{
-
-label: 'Revenue',
-
-data: revenues,
-
-backgroundColor: 'rgba(54, 162, 235, 0.6)'
-
-}]
-
-}
-
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{
+            data: revenues,
+            borderColor: '#0d6efd',
+            backgroundColor: 'rgba(13,110,253,0.1)',
+            tension: .4,
+            fill: true
+        }]
+    },
+    options:{
+        maintainAspectRatio:false,
+        plugins:{ legend:{ display:false }},
+    }
 });
 
+// STATUS PIE
+var statusLabels = @Html.Raw(Json.Serialize(ViewBag.StatusLabels));
+var statusData = @Html.Raw(Json.Serialize(ViewBag.StatusData));
+
+new Chart(document.getElementById('statusChart'), {
+    type: 'pie',
+    data: {
+        labels: statusLabels,
+        datasets: [{
+            data: statusData,
+            backgroundColor: [
+                '#ffc107',
+                '#0dcaf0',
+                '#0d6efd',
+                '#198754',
+                '#dc3545'
+            ]
+        }]
+    },
+    options:{ maintainAspectRatio:false }
+});
+
+// ORDERS BY DAY
+var days = @Html.Raw(Json.Serialize(ViewBag.Days));
+var orders = @Html.Raw(Json.Serialize(ViewBag.OrderCounts));
+
+new Chart(document.getElementById('ordersByDay'), {
+    type: 'bar',
+    data: {
+        labels: days,
+        datasets: [{
+            data: orders,
+            backgroundColor: '#0d6efd'
+        }]
+    },
+    options:{
+        maintainAspectRatio:false,
+        plugins:{ legend:{ display:false }}
+    }
+});
 </script>

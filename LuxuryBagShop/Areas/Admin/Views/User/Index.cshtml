@@ -1,0 +1,135 @@
+﻿@model List<(Microsoft.AspNetCore.Identity.IdentityUser user, string role)>
+
+<h2 class="mb-4">Quản lý người dùng</h2>
+
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["error"]
+    </div>
+}
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["success"]
+    </div>
+}
+
+<form method="get" class="d-flex mb-3">
+    <input name="search"
+           class="form-control me-2"
+           placeholder="Tìm Email / tên người dùng" />
+    <button class="btn btn-dark">Tìm</button>
+</form>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Tên người dùng</th>
+                    <th>Trạng thái</th>
+                    <th>Quyền</th>
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    var user = item.user;
+                    var role = item.role;
+                    var isLocked = user.LockoutEnd != null && user.LockoutEnd > DateTime.Now;
+                    var currentUserId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+                    <tr>
+                        <td>@user.Email</td>
+                        <td>@user.UserName</td>
+
+                        <td>
+                            @if (isLocked)
+                            {
+                                <span class="badge bg-danger">Khoá</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Hoạt động</span>
+                            }
+                        </td>
+
+                        <td>
+                            @if (role == "Admin")
+                            {
+                                <span class="badge bg-dark">Admin</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">User</span>
+                            }
+                        </td>
+
+                        <td class="text-end">
+
+                            <a asp-action="Orders"
+                               asp-route-id="@user.Id"
+                               class="btn btn-sm btn-info">
+                                Đơn hàng
+                            </a>
+
+                            @if (isLocked)
+                            {
+                                <a asp-action="Unlock"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-success">
+                                    Mở Khoá
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-action="Lock"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-warning">
+                                    Khoá
+                                </a>
+                            }
+
+                            @if (role == "Admin")
+                            {
+                                <a asp-action="RemoveAdmin"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-secondary">
+                                    Gỡ Admin
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-action="MakeAdmin"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-dark">
+                                    Trao Admin
+                                </a>
+                            }
+
+                            @if (role != "Admin" && user.Id != currentUserId)
+                            {
+                                <a asp-action="Delete"
+                                   asp-route-id="@user.Id"
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Xoá user này?')">
+                                    Xoá
+                                </a>
+                            }
+
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+</div>

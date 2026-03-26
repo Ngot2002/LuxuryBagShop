@@ -8,7 +8,7 @@
 
         <div class="card-header bg-dark text-white">
 
-            <h4>Add Product</h4>
+            <h4>Thêm sản phẩm </h4>
 
         </div>
 
@@ -26,7 +26,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Product Name</label>
+                            <label class="form-label">Tên sản phẩm</label>
 
                             <input asp-for="Name" class="form-control" />
 
@@ -37,7 +37,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Price</label>
+                            <label class="form-label">Giá</label>
 
                             <input asp-for="Price" class="form-control" />
 
@@ -48,7 +48,7 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Stock</label>
+                            <label class="form-label">Tồn kho</label>
 
                             <input asp-for="Stock" class="form-control" />
 
@@ -58,11 +58,11 @@
 
 
                         <div class="mb-3">
-                            <label class="form-label">Category</label>
+                            <label class="form-label">Phân loại</label>
 
                             <select asp-for="CategoryId" class="form-select">
 
-                                <option value="">Select Category</option>
+                                <option value="">Chọn phân loại</option>
 
                                 @foreach (var item in ViewBag.Categories)
                                 {
@@ -74,11 +74,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Brand</label>
+                            <label class="form-label">Thương hiệu </label>
 
                             <select asp-for="BrandId" class="form-select">
 
-                                <option value="">Select Brand</option>
+                                <option value="">Chọn thương hiệu </option>
 
                                 @foreach (var item in ViewBag.Brands)
                                 {
@@ -96,18 +96,40 @@
 
                         <div class="mb-3">
 
-                            <label class="form-label">Description</label>
+                            <label class="form-label">Thông tin chi tiết </label>
 
 <textarea asp-for="Description" class="form-control" rows="6"></textarea>
 
                         </div>
 
                         <div class="mb-3">
-
-                            <label class="form-label">Product Image</label>
-
+                            <label class="form-label">Ảnh 1</label>
                             <input type="file" name="ImageFile" class="form-control" />
+                        </div>
 
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh 2</label>
+                            <input type="file" name="ImageFile2" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh 3</label>
+                            <input type="file" name="ImageFile3" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh 4</label>
+                            <input type="file" name="ImageFile4" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh 5</label>
+                            <input type="file" name="ImageFile5" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh 6</label>
+                            <input type="file" name="ImageFile6" class="form-control" />
                         </div>
 
                     </div>
@@ -117,10 +139,10 @@
 
                 <div class="text-end mt-3">
 
-                    <a href="/Admin/Product" class="btn btn-secondary">Back</a>
+                    <a href="/Admin/Product" class="btn btn-secondary">Quay lại </a>
 
                     <button type="submit" class="btn btn-success">
-                        Save Product
+                        Lưu
                     </button>
 
                 </div>

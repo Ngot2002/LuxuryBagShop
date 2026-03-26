@@ -1,9 +1,196 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using LuxuryBagShop.Helpers
+
+@{
+    var hotProducts = ViewBag.HotProducts;
+    var categories = ViewBag.Categories;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- BANNER -->
+<div id="bannerCarousel" class="carousel slide mb-5"
+     data-bs-ride="carousel"
+     data-bs-interval="4000">
+
+    <!-- INDICATOR -->
+    <div class="carousel-indicators">
+        @{
+            int i = 0;
+            foreach (var b in (IEnumerable<dynamic>)ViewBag.Banners)
+            {
+                <button type="button"
+                        data-bs-target="#bannerCarousel"
+                        data-bs-slide-to="@i"
+                        class="@(i==0?"active":"")">
+                </button>
+                i++;
+            }
+        }
+    </div>
+
+    <!-- SLIDES -->
+    <div class="carousel-inner">
+
+        @{
+            int j = 0;
+            foreach (var b in (IEnumerable<dynamic>)ViewBag.Banners)
+            {
+                <div class="carousel-item @(j==0?"active":"")">
+
+                    <picture>
+                        <source media="(max-width:768px)" srcset="@b.MobileImageUrl">
+                        <img src="@b.ImageUrl" class="d-block w-100 banner-img">
+                    </picture>
+
+                    <div class="carousel-caption">
+
+                        <h2>@b.Title</h2>
+
+                        @if (b.Link != null)
+                        {
+                            <a href="@b.Link" class="btn btn-light">
+                                Khám phá
+                            </a>
+                        }
+
+                        @if (b.SaleEnd != null)
+                        {
+                            <div class="banner-countdown"
+                                 data-time="@(((DateTime)b.SaleEnd).ToString("yyyy-MM-dd HH:mm:ss"))">
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+                j++;
+            }
+        }
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
 </div>
 
+
+<!-- CATEGORIES -->
+<div class="container mb-5">
+
+    <h3 class="mb-4 text-center">
+        Loại túi xách
+    </h3>
+
+    <div class="row">
+
+        @foreach (var c in categories)
+        {
+            <div class="col-md-3 mb-3">
+
+                <div class="card category-card text-center p-3">
+
+                    <h5>@c.Name</h5>
+
+                    <a href="/Product?categoryId=@c.Id"
+                       class="btn btn-outline-dark btn-sm mt-2">
+                        Xem sản phẩm
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<!-- HOT PRODUCTS -->
+<div class="container mb-5">
+
+    <h3 class="mb-4 text-center">
+        Sản phẩm Hot
+    </h3>
+
+    <div class="row g-4">
+
+        @foreach (var p in hotProducts)
+        {
+            <div class="col-6 col-md-3">
+
+                <div class="product-hot-card">
+
+                    <div class="product-hot-img">
+
+                        <img src="@p.ImageUrl" />
+
+                        <span class="hot-badge">
+                            HOT
+                        </span>
+
+                    </div>
+
+                    <div class="product-hot-body">
+
+                        <div class="product-hot-name">
+                            @p.Name
+                        </div>
+
+                        <div class="product-hot-price">
+                            @FormatHelper.VND(p.Price)
+                        </div>
+
+                        <div class="product-hot-actions">
+
+                            <a href="/Product/Details/@p.Id"
+                               class="btn btn-outline-dark btn-sm w-100 mb-2">
+                                Chi tiết
+                            </a>
+
+                            <a asp-controller="Cart"
+                               asp-action="AddToCart"
+                               asp-route-id="@p.Id"
+                               class="btn btn-dark btn-sm w-100">
+                                Thêm vào giỏ
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+<script>document.querySelectorAll(".banner-countdown").forEach(el => {
+
+        var end = new Date(el.dataset.time);
+
+        setInterval(() => {
+            var now = new Date();
+            var diff = end - now;
+
+            if (diff <= 0) {
+                el.innerHTML = "Hết hạn";
+                return;
+            }
+
+            var d = Math.floor(diff / 1000 / 60 / 60 / 24);
+            var h = Math.floor(diff / 1000 / 60 / 60 % 24);
+            var m = Math.floor(diff / 1000 / 60 % 60);
+
+            el.innerHTML = "Sale còn: " + d + "d " + h + "h " + m + "m";
+        }, 1000)
+
+    });</script>

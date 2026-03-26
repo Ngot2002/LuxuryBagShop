@@ -1,10 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using LuxuryBagShop.Data;
+using Microsoft.AspNetCore.Authorization;
+using System.Data;
 
 namespace LuxuryBagShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
+
     public class DashboardController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -14,51 +18,59 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index(int? year, int? month)
         {
-            // Total products
-            ViewBag.TotalProducts = _context.Products.Count();
+            year ??= DateTime.Now.Year;
 
-            // Total orders
-            ViewBag.TotalOrders = _context.Orders.Count();
+            ViewBag.SelectedYear = year;
+            ViewBag.SelectedMonth = month;
 
-            // Total revenue
-            ViewBag.Revenue = _context.OrderDetails
-                .Sum(o => o.Price * o.Quantity);
+            ViewBag.Years = Enumerable.Range(2023, 5);
 
-            // Revenue today
-            ViewBag.RevenueToday = _context.Orders
-                .Where(o => o.OrderDate.Date == DateTime.Today)
-                .Sum(o => o.TotalAmount);
+            var orders = _context.Orders.AsQueryable();
 
-            // Revenue by month
-            var revenueByMonth = _context.Orders
-                .GroupBy(o => o.OrderDate.Month)
-                .Select(g => new
-                {
-                    Month = g.Key,
-                    Revenue = g.Sum(x => x.TotalAmount)
-                })
-                .OrderBy(x => x.Month)
-                .ToList();
+            if (month.HasValue)
+                orders = orders.Where(x => x.OrderDate.Month == month);
 
-            ViewBag.Months = revenueByMonth.Select(x => x.Month).ToList();
-            ViewBag.Revenues = revenueByMonth.Select(x => x.Revenue).ToList();
+            orders = orders.Where(x => x.OrderDate.Year == year);
 
-            // Top selling products
-            var topProducts = _context.OrderDetails
-                .Include(o => o.Product)
-                .GroupBy(o => o.Product.Name)
-                .Select(g => new
-                {
-                    ProductName = g.Key,
-                    Quantity = g.Sum(x => x.Quantity)
-                })
-                .OrderByDescending(x => x.Quantity)
-                .Take(5)
-                .ToList();
+            ViewBag.TotalOrders = await orders.CountAsync();
+            ViewBag.TotalProducts = await _context.Products.CountAsync();
 
-            ViewBag.TopProducts = topProducts;
+            ViewBag.Revenue = await orders.SumAsync(x => x.TotalAmount);
+            ViewBag.RevenueToday = await _context.Orders
+                .Where(x => x.OrderDate.Date == DateTime.Today)
+                .SumAsync(x => x.TotalAmount);
+
+            // revenue chart
+            ViewBag.Months = Enumerable.Range(1, 12);
+            ViewBag.Revenues = Enumerable.Range(1, 12)
+                .Select(m => _context.Orders
+                    .Where(x => x.OrderDate.Month == m && x.OrderDate.Year == year)
+                    .Sum(x => (decimal?)x.TotalAmount) ?? 0);
+
+            // status chart
+            ViewBag.StatusLabels = new[]
+            {
+                "Chờ xác nhận","Đã xác nhận","Đang giao","Hoàn thành","Huỷ"
+            };
+
+            ViewBag.StatusData = new[]
+            {
+                await _context.Orders.CountAsync(x=>x.Status=="Pending"),
+                await _context.Orders.CountAsync(x=>x.Status=="Approved"),
+                await _context.Orders.CountAsync(x=>x.Status=="Shipping"),
+                await _context.Orders.CountAsync(x=>x.Status=="Completed"),
+                await _context.Orders.CountAsync(x=>x.Status=="Cancelled")
+            };
+
+            // orders by day
+            ViewBag.Days = Enumerable.Range(1, 31);
+            ViewBag.OrderCounts = Enumerable.Range(1, 31)
+                .Select(d => _context.Orders
+                    .Where(x => x.OrderDate.Day == d &&
+                                x.OrderDate.Month == (month ?? DateTime.Now.Month))
+                    .Count());
 
             return View();
         }

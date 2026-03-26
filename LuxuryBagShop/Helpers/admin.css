@@ -1,0 +1,27 @@
+﻿.stat-card {
+    padding: 20px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+    transition: 0.3s;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .stat-card p {
+        margin: 0;
+        color: #777;
+    }
+
+    .stat-card h3 {
+        margin-top: 10px;
+    }
+
+.chart-card {
+    padding: 20px;
+    border-radius: 10px;
+    border: none;
+}

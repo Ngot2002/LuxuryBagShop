@@ -1,0 +1,225 @@
+﻿@model IEnumerable<LuxuryBagShop.Models.Order>
+
+@using LuxuryBagShop.Helpers
+
+<div class="container-fluid">
+
+    <h3 class="mb-3">Quản lý đơn hàng</h3>
+
+    <!-- FILTER -->
+    <form method="get" class="row g-2 mb-3">
+
+        <div class="col-md-2">
+            <input name="search"
+                   value="@ViewBag.Search"
+                   class="form-control"
+                   placeholder="Tên / SĐT / mã đơn" />
+        </div>
+
+        <div class="col-md-2">
+            <select name="year" class="form-select">
+                <option value="">Năm</option>
+                @for (int y = DateTime.Now.Year - 2; y <= DateTime.Now.Year + 1; y++)
+                {
+                    <option value="@y" selected="@(ViewBag.Year == y)">
+                        @y
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="month" class="form-select">
+                <option value="">Tháng</option>
+                @for (int m = 1; m <= 12; m++)
+                {
+                    <option value="@m" selected="@(ViewBag.Month == m)">
+                        Tháng @m
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <select name="status" class="form-select">
+                <option value="">Trạng thái</option>
+                <option value="Pending" selected="@(ViewBag.Status=="Pending")">Chờ xác nhận</option>
+                <option value="Approved" selected="@(ViewBag.Status=="Approved")">Đã xác nhận</option>
+                <option value="Shipping" selected="@(ViewBag.Status=="Shipping")">Đang giao</option>
+                <option value="Completed" selected="@(ViewBag.Status=="Completed")">Hoàn thành</option>
+                <option value="Cancelled" selected="@(ViewBag.Status=="Cancelled")">Đã huỷ</option>
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-dark w-100">
+                Lọc
+            </button>
+        </div>
+
+    </form>
+
+    <!-- STATS -->
+    <div class="row mb-4">
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Tổng</p>
+                <h4>@ViewBag.Total</h4>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Chờ xác nhận</p>
+                <h4>@ViewBag.Pending</h4>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Đã xác nhận</p>
+                <h4>@ViewBag.Approved</h4>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Đang giao</p>
+                <h4>@ViewBag.Shipping</h4>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Hoàn thành</p>
+                <h4>@ViewBag.Completed</h4>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <div class="stat-card">
+                <p>Huỷ</p>
+                <h4>@ViewBag.Cancelled</h4>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <table class="table table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>#ID</th>
+                <th>Khách hàng</th>
+                <th>SĐT</th>
+                <th>Tổng tiền</th>
+                <th>Ngày đặt</th>
+                <th>Trạng thái</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>#@item.Id</td>
+                    <td>@item.CustomerName</td>
+                    <td>@item.Phone</td>
+                    <td class="text-success fw-bold">
+                        @FormatHelper.VND(item.TotalAmount)
+                    </td>
+                    <td>@item.OrderDate.ToString("dd/MM/yyyy")</td>
+
+                    <td>
+
+                        @{
+                            string badge = "secondary";
+                            string text = item.Status;
+
+                            if (item.Status == "Pending")
+                            {
+                                badge = "warning";
+                                text = "Chờ xác nhận";
+                            }
+
+                            if (item.Status == "Approved")
+                            {
+                                badge = "primary";
+                                text = "Đã xác nhận";
+                            }
+
+                            if (item.Status == "Shipping")
+                            {
+                                badge = "info";
+                                text = "Đang giao";
+                            }
+
+                            if (item.Status == "Completed")
+                            {
+                                badge = "success";
+                                text = "Hoàn thành";
+                            }
+
+                            if (item.Status == "Cancelled")
+                            {
+                                badge = "danger";
+                                text = "Đã huỷ";
+                            }
+                        }
+
+                        <span class="badge bg-@badge">
+                            @text
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a href="/Admin/Order/Details/@item.Id"
+                           class="btn btn-sm btn-primary">
+                            Chi tiết
+                        </a>
+
+                        @if (item.Status == "Pending")
+                        {
+                            <a href="/Admin/Order/Approve/@item.Id"
+                               class="btn btn-sm btn-success">
+                                Xác nhận
+                            </a>
+
+                            <a href="/Admin/Order/Cancel/@item.Id"
+                               class="btn btn-sm btn-danger">
+                                Huỷ
+                            </a>
+                        }
+
+                        @if (item.Status == "Approved")
+                        {
+                            <a href="/Admin/Order/Shipping/@item.Id"
+                               class="btn btn-sm btn-info">
+                                Giao
+                            </a>
+                        }
+
+                        @if (item.Status == "Shipping")
+                        {
+                            <a href="/Admin/Order/Complete/@item.Id"
+                               class="btn btn-sm btn-success">
+                                Hoàn thành
+                            </a>
+                        }
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>

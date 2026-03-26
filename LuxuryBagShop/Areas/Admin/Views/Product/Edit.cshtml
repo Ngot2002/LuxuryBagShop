@@ -3,136 +3,190 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <div class="container mt-4">
+    <div class="card shadow">
 
-<div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h4>Sửa sản phẩm</h4>
+        </div>
 
-    <div class="card-header bg-dark text-white">
-        <h4>Edit Product</h4>
-       @*@if (TempData["success"] != null)
-        {
-            <div class="alert alert-success">
-                @TempData["success"]
-            </div>
-        }*@
+        <div class="card-body">
+
+            <form asp-area="Admin"
+                  asp-controller="Product"
+                  asp-action="Edit"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label>Tên sản phẩm</label>
+                            <input asp-for="Name" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Giá</label>
+                            <input asp-for="Price" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Số lượng</label>
+                            <input asp-for="Stock" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Phân loại</label>
+                            <select asp-for="CategoryId" class="form-select">
+                                <option value="">Chọn</option>
+                                @foreach (var item in ViewBag.Categories)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Thương hiệu</label>
+                            <select asp-for="BrandId" class="form-select">
+                                <option value="">Chọn</option>
+                                @foreach (var item in ViewBag.Brands)
+                                {
+                                    <option value="@item.Id">@item.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label>Mô tả</label>
+<textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <label>Ảnh sản phẩm</label>
+
+                        <div class="image-preview">
+
+                            @if (Model.ImageUrl != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl" />
+                                    <input type="hidden" name="DeleteImage1" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                            @if (Model.ImageUrl2 != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl2" />
+                                    <input type="hidden" name="DeleteImage2" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                            @if (Model.ImageUrl3 != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl3" />
+                                    <input type="hidden" name="DeleteImage3" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                            @if (Model.ImageUrl4 != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl4" />
+                                    <input type="hidden" name="DeleteImage4" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                            @if (Model.ImageUrl5 != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl5" />
+                                    <input type="hidden" name="DeleteImage5" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                            @if (Model.ImageUrl6 != null)
+                            {
+                                <div class="preview-item">
+                                    <img src="@Model.ImageUrl6" />
+                                    <input type="hidden" name="DeleteImage6" value="false" />
+                                    <button type="button" onclick="removeImage(this)">×</button>
+                                </div>
+                            }
+
+                        </div>
+
+                        <input type="file" name="ImageFile" class="form-control mt-2" />
+                        <input type="file" name="ImageFile2" class="form-control mt-2" />
+                        <input type="file" name="ImageFile3" class="form-control mt-2" />
+                        <input type="file" name="ImageFile4" class="form-control mt-2" />
+                        <input type="file" name="ImageFile5" class="form-control mt-2" />
+                        <input type="file" name="ImageFile6" class="form-control mt-2" />
+
+                    </div>
+
+                </div>
+
+                <div class="text-end mt-3">
+                    <a href="/Admin/Product" class="btn btn-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-success">Cập nhật</button>
+                </div>
+
+            </form>
+
+        </div>
     </div>
-
-<div class="card-body">
-
-<form asp-area="Admin"
-      asp-controller="Product"
-      asp-action="Edit"
-      method="post"
-      enctype="multipart/form-data">
-
-<input type="hidden" asp-for="Id" />
-
-<div class="row">
-
-<div class="col-md-6">
-
-<div class="mb-3">
-<label class="form-label">Product Name</label>
-<input asp-for="Name" class="form-control"/>
 </div>
 
-<div class="mb-3">
-<label class="form-label">Price</label>
-<input asp-for="Price" class="form-control"/>
-</div>
+<style>
+    .image-preview {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
 
-<div class="mb-3">
-<label class="form-label">Stock</label>
-<input asp-for="Stock" class="form-control"/>
-</div>
+    .preview-item {
+        position: relative;
+    }
 
-<div class="mb-3">
+        .preview-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
 
-<label class="form-label">Category</label>
+        .preview-item button {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: white;
+            border: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+</style>
 
-<select asp-for="CategoryId" class="form-select">
-
-<option value="">Select Category</option>
-
-@foreach (var item in ViewBag.Categories)
-{
-
-<option value="@item.Id">@item.Name</option>
-}
-
-</select>
-
-</div>
-
-<div class="mb-3">
-
-<label class="form-label">Brand</label>
-
-<select asp-for="BrandId" class="form-select">
-
-<option value="">Select Brand</option>
-
-@foreach (var item in ViewBag.Brands)
-{
-
-<option value="@item.Id">@item.Name</option>
-}
-
-</select>
-
-</div>
-
-</div>
-
-<div class="col-md-6">
-
-<div class="mb-3">
-
-<label class="form-label">Description</label>
-
-<textarea asp-for="Description" class="form-control" rows="6"></textarea>
-
-</div>
-
-<div class="mb-3">
-
-<label class="form-label">Product Image</label>
-
-<input type="file" name="ImageFile" class="form-control"/>
-
-</div>
-
-@if(Model.ImageUrl != null)
-{
-
-<div class="mb-3">
-
-<label>Current Image</label><br/>
-
-<img src="@Model.ImageUrl" width="120" class="rounded"/>
-
-</div>
-}
-
-</div>
-
-</div>
-
-<div class="d-flex justify-content-end">
-
-<a href="/Admin/Product" class="btn btn-secondary me-2">
-Back
-</a>
-
-<button type="submit" class="btn btn-success">
-Update Product
-</button>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
+<script>function removeImage(btn) {
+        const box = btn.parentElement;
+        const input = box.querySelector("input[type=hidden]");
+        input.value = "true";
+        box.style.display = "none";
+    }</script>

@@ -1,0 +1,92 @@
+﻿@model List<LuxuryBagShop.Models.CartItem>
+@{
+    Layout = "_ShopLayout";
+}
+<div class="container mt-4">
+
+    <h4 class="mb-3">Giỏ hàng</h4>
+
+    <table class="table cart-table">
+
+        <thead>
+            <tr>
+                <th class="cart-img-cell">Ảnh</th>
+                <th>Sản phẩm</th>
+                <th style="width:150px">Giá</th>
+                <th style="width:160px">Số lượng</th>
+                <th style="width:150px">Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td class="cart-img-cell">
+                        <img src="@item.ImageUrl" class="cart-table-img" />
+                    </td>
+
+                    <td>@item.Name</td>
+
+                    <td>@item.Price.ToString("N0") đ</td>
+
+                    <td>
+                        <div class="qty-table">
+                            <button onclick="changeQty(@item.ProductId,-1)">-</button>
+
+                            <input type="number"
+                                   id="qty_@item.ProductId"
+                                   value="@item.Quantity"
+                                   min="1"
+                                   onchange="updateQty(@item.ProductId,this.value)" />
+
+                            <button onclick="changeQty(@item.ProductId,1)">+</button>
+                        </div>
+                    </td>
+
+                    <td class="text-danger fw-bold">
+                        @item.Total.ToString("N0") đ
+                    </td>
+
+                    <td>
+                        <a asp-action="Remove"
+                           asp-route-id="@item.ProductId"
+                           class="btn btn-danger btn-sm">
+                            Xóa
+                        </a>
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <div class="cart-footer">
+        <h5>
+            Tổng:
+            <span class="text-danger">
+                @Model.Sum(x => x.Total).ToString("N0") đ
+            </span>
+        </h5>
+
+        <a href="/Checkout" class="btn btn-dark">
+            Thanh toán
+        </a>
+    </div>
+
+</div>
+
+<script>function changeQty(id, step) {
+        let input = document.getElementById("qty_" + id);
+        let val = parseInt(input.value) + step;
+        if (val < 1) val = 1;
+        input.value = val;
+        updateQty(id, val);
+        }
+
+        function updateQty(id, qty) {
+        window.location = "/Cart/Update?id=" + id + "&qty=" + qty;
+}</script>

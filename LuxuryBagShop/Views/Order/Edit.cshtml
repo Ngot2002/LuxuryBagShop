@@ -1,0 +1,80 @@
+﻿@model LuxuryBagShop.Models.Order
+
+<h2 class="mb-4">Sửa thông tin đơn hàng</h2>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên người nhận</label>
+                        <input asp-for="CustomerName" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Địa chỉ</label>
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="3"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="alert alert-warning">
+                        Bạn chỉ có thể sửa thông tin khi đơn hàng chưa giao.
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Trạng thái</label>
+                        <input class="form-control"
+                               value="@Model.Status"
+                               disabled />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ngày đặt</label>
+                        <input class="form-control"
+                               value="@Model.OrderDate.ToString("dd/MM/yyyy")"
+                               disabled />
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+
+                <a href="/Order/Details/@Model.Id"
+                   class="btn btn-outline-dark">
+                    ← Quay lại
+                </a>
+
+                <button type="submit"
+                        class="btn btn-warning">
+                    Cập nhật thông tin
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

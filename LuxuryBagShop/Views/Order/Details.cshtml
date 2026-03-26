@@ -1,0 +1,137 @@
+﻿@model LuxuryBagShop.Models.Order
+
+<h2 class="mb-4">Thông tin đơn hàng</h2>
+
+@if (TempData["error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["error"]
+    </div>
+}
+
+@if (TempData["success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["success"]
+    </div>
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <p><b>Tên khách hàng:</b> @Model.CustomerName</p>
+                <p><b>Số điện thoại:</b> @Model.Phone</p>
+                <p><b>Địa chỉ:</b> @Model.Address</p>
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <p>
+                    <b>Ngày đặt hàng:</b>
+                    @Model.OrderDate.ToString("dd/MM/yyyy")
+                </p>
+
+                <p>
+                    <b>Trạng thái:</b>
+
+                    @{
+                        var statusText = Model.Status;
+                        var statusClass = "badge bg-secondary";
+
+                        if (Model.Status == "Pending")
+                        {
+                            statusText = "Chờ xác nhận";
+                            statusClass = "badge bg-warning text-dark";
+                        }
+                        else if (Model.Status == "Approved")
+                        {
+                            statusText = "Đã xác nhận";
+                            statusClass = "badge bg-info text-dark";
+                        }
+                        else if (Model.Status == "Shipping")
+                        {
+                            statusText = "Đang giao hàng";
+                            statusClass = "badge bg-primary";
+                        }
+                        else if (Model.Status == "Completed")
+                        {
+                            statusText = "Hoàn thành";
+                            statusClass = "badge bg-success";
+                        }
+                        else if (Model.Status == "Cancelled")
+                        {
+                            statusText = "Đã huỷ";
+                            statusClass = "badge bg-danger";
+                        }
+                    }
+
+                    <span class="@statusClass">@statusText</span>
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tên sản phẩm</th>
+                    <th>Giá</th>
+                    <th>Số lượng</th>
+                    <th>Thành tiền</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model.OrderDetails)
+                {
+                    <tr>
+                        <td>@item.Product?.Name</td>
+                        <td>@item.Price.ToString("N0") đ</td>
+                        <td>@item.Quantity</td>
+                        <td class="text-success fw-bold">
+                            @((item.Price * item.Quantity).ToString("N0")) đ
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end">
+            <h4 class="text-success">
+                Đơn giá @Model.TotalAmount.ToString("N0") đ
+            </h4>
+        </div>
+
+    </div>
+
+    <div class="card-footer d-flex justify-content-between">
+
+        <a href="/Order" class="btn btn-outline-dark">
+            ← Quay lại
+        </a>
+
+        @{
+            bool canEdit =
+                Model.Status == "Pending" ||
+                Model.Status == "Approved";
+        }
+
+        @if (canEdit)
+        {
+            <a asp-controller="Order"
+               asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Sửa thông tin
+            </a>
+         }
+
+    </div>
+
+</div>

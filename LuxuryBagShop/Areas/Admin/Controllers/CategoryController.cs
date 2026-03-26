@@ -1,10 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using LuxuryBagShop.Data;
 using LuxuryBagShop.Models;
+using Microsoft.AspNetCore.Authorization;
+using System.Data;
 
 namespace LuxuryBagShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
+
     public class CategoryController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -37,7 +41,7 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
-            TempData["success"] = "Category added successfully";
+            TempData["success"] = "Thêm phân loại thành công";
             return View(category);
         }
 
@@ -66,7 +70,7 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
 
                 return RedirectToAction("Index");
             }
-            TempData["success"] = "Brand updated successfully";
+            TempData["success"] = "Cập nhật thương hiệu thành công";
             return View(category);
         }
 
@@ -82,14 +86,14 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
 
             if (isUsed)
             {
-                TempData["error"] = "Cannot delete category because products are using it";
+                TempData["error"] = "Không thể xoá vì đã có sản phầm dùng phân loại này này";
                 return RedirectToAction("Index");
             }
 
             _context.Categories.Remove(category);
             await _context.SaveChangesAsync();
 
-            TempData["success"] = "Category deleted successfully";
+            TempData["success"] = "xoá phân loại thành công";
 
             return RedirectToAction("Index");
         }

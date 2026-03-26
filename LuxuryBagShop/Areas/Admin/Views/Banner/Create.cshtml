@@ -1,0 +1,35 @@
+﻿@model LuxuryBagShop.Models.SiteBanner
+
+<h3>Thêm Banner</h3>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="mb-3">
+        <label class="form-label">Tiêu đề</label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Link</label>
+        <input asp-for="Link" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Banner Desktop</label>
+        <input type="file" name="ImageFile" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Banner Mobile</label>
+        <input type="file" name="MobileImageFile" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ngày kết thúc sale</label>
+        <input asp-for="SaleEnd" type="datetime-local" class="form-control" />
+    </div>
+
+    <button class="btn btn-dark">Thêm</button>
+    <a href="/Admin/Banner" class="btn btn-secondary">Quay lại</a>
+
+</form>

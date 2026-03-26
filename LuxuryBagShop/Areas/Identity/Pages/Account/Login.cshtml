@@ -1,0 +1,61 @@
+﻿@page
+@model LoginModel
+
+@{
+    Layout = "~/Views/Shared/_ShopLayout.cshtml";
+}
+
+<div class="auth-container">
+
+    <div class="auth-box">
+
+        <h3>Đăng nhập</h3>
+
+        <form method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <input asp-for="Input.Email" class="form-control" placeholder="Email" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group position-relative">
+                <input asp-for="Input.Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Mật khẩu"
+                       id="passwordBox" />
+
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+                <span onclick="togglePassword()"
+                      style="position:absolute;right:10px;top:10px;cursor:pointer;">
+                    👁
+                </span>
+            </div>
+
+            <button type="submit" class="btn-auth">
+                Đăng nhập
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Chưa có tài khoản?
+            <a href="/Identity/Account/Register">Đăng ký</a>
+        </p>
+
+    </div>
+
+</div>
+
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<script>function togglePassword() {
+        var input = document.getElementById("passwordBox");
+        input.type = input.type === "password" ? "text" : "password";
+    }</script>

@@ -1,10 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using LuxuryBagShop.Data;
 using LuxuryBagShop.Models;
+using Microsoft.AspNetCore.Authorization;
+using System.Data;
 
 namespace LuxuryBagShop.Areas.Admin.Controllers
 {
     [Area("Admin")]
+    [Authorize(Roles = "Admin")]
+
     public class BrandController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -37,7 +41,7 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
                 _context.SaveChanges();
                 return RedirectToAction("Index");
             }
-            TempData["success"] = "Brand added successfully";
+            TempData["success"] = "Thêm thương hiệu thành công";
             return View(brand);
         }
 
@@ -62,7 +66,7 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
             {
                 _context.Brands.Update(brand);
                 _context.SaveChanges();
-                TempData["success"] = "Brand up successfully";
+                TempData["success"] = "Cập nhật thương hiệu thành công";
 
                 return RedirectToAction("Index");
             }
@@ -84,14 +88,14 @@ namespace LuxuryBagShop.Areas.Admin.Controllers
 
             if (isUsed)
             {
-                TempData["error"] = "Cannot delete brand because products are using it";
+                TempData["error"] = "Không thể xoá vì đã có sản phẩm dùng thương hiệu này";
                 return RedirectToAction("Index");
             }
 
             _context.Brands.Remove(brand);
             await _context.SaveChangesAsync();
 
-            TempData["success"] = "Brand deleted successfully";
+            TempData["success"] = "Xoá thương hiệu thành công";
 
             return RedirectToAction("Index");
         }
