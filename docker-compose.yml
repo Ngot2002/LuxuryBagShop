@@ -1,0 +1,16 @@
+services:
+  luxurybagshop:
+    image: ${DOCKER_REGISTRY-}luxurybagshop
+    build:
+      context: .
+      dockerfile: LuxuryBagShop/Dockerfile
+    depends_on:
+      - sqlserver
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: "Anhvinh02!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"

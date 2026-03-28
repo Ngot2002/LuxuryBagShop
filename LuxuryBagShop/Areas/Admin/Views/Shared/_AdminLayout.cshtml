@@ -198,6 +198,11 @@
     @RenderSection("Scripts", required: false)ogin
 
     @*logiclogin*@
+        @if (!User.Identity.IsAuthenticated)
+        {
+            Context.Response.Redirect("/Admin/Auth/Login");
+        }
+
 
     @if (User.Identity.IsAuthenticated)
     {
@@ -219,8 +224,6 @@
             <a class="nav-link" href="/Identity/Account/Register">Đăng ký</a>
         </li>
     }
-
-
 
 </body>
 </html>
